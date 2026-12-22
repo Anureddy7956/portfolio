@@ -753,7 +753,17 @@ function unfocus() {
 }
 document.getElementById('close').onclick = unfocus;
 addEventListener('keydown', e => { if (e.key === 'Escape') unfocus(); });
-menuBtns.forEach(b => b.onclick = () => focus(interactives.find(o => o.userData.section === b.dataset.go)));
+function openPanel(section) { // sections with no 3D object (e.g. blog): open the panel without moving the camera
+  focused = null;
+  panelBody.innerHTML = document.getElementById('t-' + section).innerHTML;
+  panel.classList.add('open');
+  panel.setAttribute('aria-hidden', 'false');
+  menuBtns.forEach(b => b.classList.toggle('active', b.dataset.go === section));
+}
+menuBtns.forEach(b => b.onclick = () => {
+  const obj = interactives.find(o => o.userData.section === b.dataset.go);
+  obj ? focus(obj) : openPanel(b.dataset.go);
+});
 controls.addEventListener('start', () => { camGoal.pos = null; camGoal.target = null; }); // user takes over
 
 // ---------- Loader / intro ----------

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Can AI read your lips? · Anusha S</title>
+  <meta name="description" content="AI can match lips to a new voice. Can it also watch a silent video and work out what someone is saying? Notes on lip sync, lip reading and how they could help deaf people.">
+  <meta name="author" content="Anusha S">
+  <meta name="theme-color" content="#000000">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Can AI read your lips?">
+  <meta property="og:description" content="Notes on AI lip sync, lip reading, and how they could help deaf people.">
+  <meta property="og:url" content="https://anusha-s-reddy-33.vercel.app/blog/can-ai-read-your-lips.html">
+  <meta name="twitter:card" content="summary">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/blog/blog.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/">Anusha<span>.</span></a>
+    <nav><a href="/">Portfolio</a><a href="/blog/">Blog</a></nav>
+  </header>
+
+  <main>
+    <p class="kicker">Blog · AI</p>
+    <h1>Can AI read your lips?</h1>
+    <p class="byline">Dec 22, 2026 · Anusha S</p>
+
+    <article>
+      <p>I was reading about how AI matches a person's lips to a new voice, and it left me with a question. Can it work the other way too? If I give AI a silent video, can it tell what the person is saying?</p>
+      <p>The short answer is: partly. These are the main things I learnt.</p>
+
+      <h2>Where I studied this</h2>
+      <ul>
+        <li><a href="https://sync.so/blog/how-ai-lip-sync-actually-works" target="_blank" rel="noopener">How AI Lip Sync Actually Works</a>, an article on the sync. blog. This is where I started, and most of the lip sync part comes from here.</li>
+        <li>ChatGPT, which I used to break the article down and ask follow-up questions about lip reading.</li>
+      </ul>
+
+      <h2>Lip sync is more than moving a mouth</h2>
+      <p>You give the AI a video and a new audio track, and it redraws the mouth to fit. I found it easiest to think of it as three parts:</p>
+      <ul>
+        <li>An <strong>audio encoder</strong> turns the speech into patterns the model can use.</li>
+        <li>A <strong>visual encoder</strong> studies the face, head position and surroundings, with the mouth area hidden.</li>
+        <li>A <strong>generator</strong> combines the two and draws a new mouth.</li>
+      </ul>
+      <p>The hard part is that the person still has to look like themselves. If the teeth look odd or the timing is slightly off, we notice.</p>
+      <p>One model, Wav2Lip, learnt with the help of SyncNet, a separate model that could already tell whether lips and audio match. I think of SyncNet as a strict examiner: the student keeps improving, but the marking never gets easier.</p>
+      <p>AI lip sync still struggles with side profiles, with a hand or mic covering the mouth, and with crying, laughing or shouting.</p>
+
+      <h2>Lip reading is the same puzzle in reverse</h2>
+      <p>This one is called <em>visual speech recognition</em>. The AI watches how the mouth moves from frame to frame and predicts the words.</p>
+      <p>With no sound at all, it works roughly like this:</p>
+      <ol>
+        <li><strong>Find the mouth.</strong> The AI picks out the mouth area in every frame of the video.</li>
+        <li><strong>Read the movement.</strong> A visual encoder turns the lip and jaw movements into patterns.</li>
+        <li><strong>Follow the sequence.</strong> The model looks at many frames together, because one frame alone says very little.</li>
+        <li><strong>Predict the words.</strong> A decoder turns those patterns into the most likely sentence.</li>
+      </ol>
+      <p>So where does the audio encoder fit in? Mostly in training. Some models, such as <a href="https://arxiv.org/abs/2201.02184" target="_blank" rel="noopener">AV-HuBERT</a>, first learn from videos with sound, so they pick up which lip movements go with which sounds. After that, they can read lips from the video alone. It's a bit like learning with the answer key, then sitting the exam without it.</p>
+      <p>The problem is that some words look the same. Try saying "pat" and "bat" in front of a mirror. Your lips do almost exactly the same thing, because the difference is in your voice.</p>
+      <p>I picked up two new words here. A <strong>phoneme</strong> is a single speech sound, and a <strong>viseme</strong> is the mouth shape that goes with it. Several phonemes can share one viseme, as you can see below.</p>
+
+      <figure>
+        <p class="fig-title">Different sounds can share one mouth shape</p>
+        <p class="fig-sub">Each card shows one viseme (mouth shape) and the phonemes (sounds) that map to it</p>
+        <div class="visemes">
+          <div class="viseme">
+            <svg viewBox="0 0 110 60" aria-hidden="true"><path d="M8 30 C25 10 45 14 55 20 C65 14 85 10 102 30 C85 50 25 50 8 30Z" fill="rgba(255,153,51,.22)" stroke="#ff9933" stroke-width="2"/><path d="M10 30 Q55 34 100 30" stroke="#f2f2f2" stroke-width="2" fill="none"/></svg>
+            <div class="name">Lips closed</div><div class="ipa">/p/ /b/ /m/</div><div class="eg">pat, bat, mat</div>
+          </div>
+          <div class="viseme">
+            <svg viewBox="0 0 110 60" aria-hidden="true"><path d="M8 30 C25 8 45 12 55 18 C65 12 85 8 102 30 C85 52 25 52 8 30Z" fill="rgba(255,153,51,.22)" stroke="#ff9933" stroke-width="2"/><path d="M18 30 Q55 22 92 30 Q55 38 18 30Z" fill="#000"/><rect x="38" y="24" width="34" height="10" rx="2" fill="#f2f2f2" stroke="#000" stroke-width="1"/><path d="M46.5 24v10M55 24v10M63.5 24v10" stroke="#000" stroke-width="1"/></svg>
+            <div class="name">Top teeth on lower lip</div><div class="ipa">/f/ /v/</div><div class="eg">fan, van</div>
+          </div>
+          <div class="viseme">
+            <svg viewBox="0 0 110 60" aria-hidden="true"><path d="M8 30 C25 6 45 10 55 16 C65 10 85 6 102 30 C85 54 25 54 8 30Z" fill="rgba(255,153,51,.22)" stroke="#ff9933" stroke-width="2"/><ellipse cx="55" cy="30" rx="36" ry="13" fill="#000"/><rect x="40" y="18" width="30" height="7" rx="2" fill="#f2f2f2"/><path d="M47.5 18v7M55 18v7M62.5 18v7" stroke="#000" stroke-width="1"/><ellipse cx="55" cy="33" rx="13" ry="6" fill="#e0607e"/></svg>
+            <div class="name">Tongue between teeth</div><div class="ipa">/θ/ /ð/</div><div class="eg">thin, this</div>
+          </div>
+          <div class="viseme">
+            <svg viewBox="0 0 110 60" aria-hidden="true"><circle cx="55" cy="30" r="22" fill="rgba(255,153,51,.22)" stroke="#ff9933" stroke-width="2"/><ellipse cx="55" cy="30" rx="8" ry="9" fill="#000" stroke="#f2f2f2" stroke-width="1"/></svg>
+            <div class="name">Lips rounded</div><div class="ipa">/uː/ /w/</div><div class="eg">food, wet</div>
+          </div>
+          <div class="viseme">
+            <svg viewBox="0 0 110 60" aria-hidden="true"><ellipse cx="55" cy="30" rx="26" ry="28" fill="rgba(255,153,51,.22)" stroke="#ff9933" stroke-width="2"/><ellipse cx="55" cy="31" rx="18" ry="21" fill="#000"/><rect x="44" y="12" width="22" height="6" rx="2" fill="#f2f2f2"/></svg>
+            <div class="name">Mouth wide open</div><div class="ipa">/ɑː/</div><div class="eg">father, calm</div>
+          </div>
+          <div class="viseme">
+            <svg viewBox="0 0 110 60" aria-hidden="true"><path d="M4 30 C25 16 85 16 106 30 C85 44 25 44 4 30Z" fill="rgba(255,153,51,.22)" stroke="#ff9933" stroke-width="2"/><path d="M16 30 Q55 21 94 30 Q55 39 16 30Z" fill="#f2f2f2" stroke="#000" stroke-width="1"/><path d="M16 30H94M31 25v10M43 23.5v13M55 23v14M67 23.5v13M79 25v10" stroke="#000" stroke-width="1"/></svg>
+            <div class="name">Lips spread</div><div class="ipa">/iː/</div><div class="eg">see, tea</div>
+          </div>
+        </div>
+        <figcaption>Common phoneme-to-viseme groups in English (simplified)</figcaption>
+      </figure>
+
+      <p>So the AI uses context to fill the gaps. If it catches "I … going … school", it can guess "I am going to school", because those words often come together.</p>
+      <p class="callout">But it's still a guess. The sentence can make perfect sense and not be what the person said.</p>
+
+      <h2>How this could help deaf people</h2>
+      <p>This is the part that matters most to me. I can see it helping in two directions:</p>
+      <ul>
+        <li><strong>Understanding others.</strong> AI could read a speaker's lips and show live captions to a deaf or hard-of-hearing person, even in a noisy room.</li>
+        <li><strong>Being understood.</strong> Some deaf people speak or mouth words, but others find their speech hard to follow. AI could read their lips and turn the words into text or a voice. The same idea could help people who have lost their voice.</li>
+      </ul>
+      <p>It won't suit everyone. Many deaf people use sign language, which is a full language of its own and needs different AI. And because lip reading involves guessing, people should be able to check and correct what the AI says for them.</p>
+
+      <h2>What I'm taking away</h2>
+      <p>Lip sync turns sound into lip movements. Lip reading turns lip movements into words. In the first, the AI has the full audio to work from. In the second, some of the information just isn't there, so it has to guess.</p>
+      <p>I'm still learning about this, so if I've got something wrong or you know a good resource, please tell me.</p>
+      <p>You can email me at <a href="mailto:17anushareddy@gmail.com">17anushareddy@gmail.com</a> or connect with me on <a href="https://www.linkedin.com/in/anusha-s-500399330/" target="_blank" rel="noopener">LinkedIn</a>.</p>
+    </article>
+
+    <div class="post-end">
+      <a class="btn" href="/blog/">← All posts</a>
+      <a class="btn" href="/">Back to portfolio</a>
+    </div>
+  </main>
+</body>
+</html>
