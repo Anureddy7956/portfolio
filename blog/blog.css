@@ -73,3 +73,8 @@ figcaption { color: var(--muted); font-size: .85rem; margin-top: .8rem; }
   .visemes { grid-template-columns: repeat(2, 1fr); }
   .viseme svg { width: 90px; height: 50px; }
 }
+
+/* Reading font: Lora for article text, Outfit stays for headings and UI */
+article p, article li, figcaption, .callout, .post-card p { font-family: 'Lora', Georgia, serif; }
+article p, article li { font-size: 1.12rem; line-height: 1.8; }
+@media (max-width: 600px) { article p, article li { font-size: 1.04rem; } }
